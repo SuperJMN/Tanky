@@ -1,0 +1,42 @@
+version: 1
+
+godot:
+  version: "4.5.2"
+
+github:
+  enabled: true
+  owner: SuperJMN
+  repo: Tanky
+  token:
+    from: env
+    name: GITHUB_TOKEN
+  outputDir: artifacts
+  packages:
+    - project: project.godot
+      androidPackageName: com.superjmn.tanky
+      formats:
+        - type: appimage
+          arch: [x64, arm64]
+        - type: deb
+          arch: [x64]
+        - type: windows-zip
+          arch: [x64]
+        - type: windows-single-file
+          arch: [x64]
+        - type: exe-setup
+          arch: [x64]
+        - type: apk
+
+android:
+  signing:
+    keystore:
+      from: env
+      name: ANDROID_KEYSTORE_BASE64
+      encoding: base64
+    storePassword:
+      from: env
+      name: ANDROID_SIGNING_STORE_PASS
+    keyAlias: android
+    keyPassword:
+      from: env
+      name: ANDROID_SIGNING_KEY_PASS
