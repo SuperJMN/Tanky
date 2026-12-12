@@ -40,7 +40,8 @@ Guidance for agents and contributors working on Tanky Reloaded.
 - The bundled `addons/godot-git-plugin` loads on editor start and sets
   `core.filemode=true` in `.git/config`. If every file suddenly shows as modified with no
   content change, it is the executable bit, not real edits. Fix the file permissions
-  (`chmod 644`) and do not commit mode changes (see #27).
+  (`chmod 644`) and do not commit mode changes (see #27). Exports leave it out through the
+  `exclude_filter` of every preset in `export_presets.cfg` (#35).
 
 ## Commands
 
@@ -81,6 +82,8 @@ with `SCRIPT ERROR`, `ERROR:` or `Parse Error` as a failure. In headless mode, `
 | Path | Contents |
 |---|---|
 | `project.godot` | Project settings, input map, main scene. Single source of truth for configuration. |
+| `icon.png` | Application icon (`config/icon`): Tanky from `sprites/tanky.png`, scaled ×8 (nearest) to 256×256. Used for the window, the Linux packages and, with no `launcher_icons/*` set, the Android launcher icon (it has no safe margin, so round adaptive masks crop it). |
+| `export_presets.cfg` | Export presets. DotnetDeployer builds its release presets from the first preset of each platform, so keep `addons/godot-git-plugin/*` in every `exclude_filter`: the plugin is editor-only and the exported game fails to load it. The Android package name comes from `deployer.yaml`. Never store keystore paths or passwords here. |
 | `scenes/main.tscn` + `scripts/main.gd` | Playfield: sky, stage areas, doors, enemies, Tanky, music. |
 | `scenes/tanky.tscn` + `scripts/tanky.gd` | Player rig and controller. |
 | `scenes/projectile.tscn` + `scripts/projectile.gd` | Bullet (`Area2D`, own gravity). |
